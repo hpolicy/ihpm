@@ -204,6 +204,12 @@
   .projhead .y{font-size:18px;font-weight:700;letter-spacing:-.02em}
   .projhead .yn{font-size:12.5px;color:var(--muted)}
   .projects .proj:first-child{border-top:0}
+  .subnav{background:var(--sand);border-bottom:1px solid var(--rule-warm)}
+  .subnav .wrap{display:flex;gap:28px;flex-wrap:wrap}
+  .subnav a{display:block;padding:15px 0 13px;font-size:14px;color:var(--body);
+    border-bottom:2px solid transparent;margin-bottom:-1px;letter-spacing:-.01em}
+  .subnav a:hover{color:var(--ink);text-decoration:none}
+  .subnav a.on{color:var(--crimson-d);font-weight:500;border-bottom-color:var(--crimson)}
   .pagehead{background:var(--ink);color:#E8E6E3;padding:56px 0 58px}
   .pagehead h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.025em;color:#F2F1EF}
   .pagehead p{margin:14px 0 0;font-size:14.5px;line-height:1.85;color:#B7BCC4;max-width:640px;text-wrap:pretty}
@@ -226,9 +232,8 @@
     <nav class="menu">
         <a href="index.html#about" class="t" data-ko="연구소 소개" data-en="About">연구소 소개</a>
         <a href="people.html" class="t" data-ko="구성원" data-en="People">구성원</a>
-        <a href="research.html" class="t on" data-ko="과제" data-en="Projects">과제</a>
-        <a href="publications.html" class="t" data-ko="연구업적" data-en="Research output">연구업적</a>
-        <a href="service.html" class="t" data-ko="대외활동" data-en="Service">대외활동</a>
+        <a href="research.html" class="t on" data-ko="연구활동" data-en="Research">연구활동</a>
+        <a href="events.html" class="t" data-ko="학술행사" data-en="Events">학술행사</a>
         <a href="https://hpolitics.org" class="j t" target="_blank" rel="noopener" data-ko="Health Politics ↗" data-en="Health Politics ↗">Health Politics ↗</a>
     </nav>
   </div>
@@ -238,6 +243,14 @@
   <div class="wrap">
     <h1 class="t" data-ko="과제" data-en="Research projects">과제</h1>
     <p class="t" data-ko="연구위원이 연구책임자(PI·PM)로 수행한 교외 연구과제 14건입니다. 진행 중인 과제와 종료된 과제로 나누어 표시합니다." data-en="Fourteen externally funded projects led by the fellows as PI or PM, grouped into ongoing and completed projects.">연구위원이 연구책임자(PI·PM)로 수행한 교외 연구과제 14건입니다. 진행 중인 과제와 종료된 과제로 나누어 표시합니다.</p>
+  </div>
+</div>
+
+<div class="subnav">
+  <div class="wrap">
+    <a href="research.html" class="t on" data-ko="과제" data-en="Projects">과제</a>
+    <a href="publications.html" class="t" data-ko="연구업적" data-en="Research output">연구업적</a>
+    <a href="service.html" class="t" data-ko="대외활동" data-en="Service">대외활동</a>
   </div>
 </div>
 
@@ -353,6 +366,7 @@
     }
     btn.textContent = lang === 'en' ? '국문' : 'ENGLISH';
     document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
+    document.title = lang === 'en' ? "Projects · Institute of Health Policy and Management" : "과제 · 보건정책관리연구소(준)";
     try { document.dispatchEvent(new CustomEvent('langchange')); } catch (e) {}
     try { localStorage.setItem('ihpm-lang', lang); } catch (e) {}
   }

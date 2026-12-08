@@ -193,6 +193,12 @@
   }
 
   .menu a.on{color:#fff}
+  .subnav{background:var(--sand);border-bottom:1px solid var(--rule-warm)}
+  .subnav .wrap{display:flex;gap:28px;flex-wrap:wrap}
+  .subnav a{display:block;padding:15px 0 13px;font-size:14px;color:var(--body);
+    border-bottom:2px solid transparent;margin-bottom:-1px;letter-spacing:-.01em}
+  .subnav a:hover{color:var(--ink);text-decoration:none}
+  .subnav a.on{color:var(--crimson-d);font-weight:500;border-bottom-color:var(--crimson)}
   .pagehead{background:var(--ink);color:#E8E6E3;padding:56px 0 58px}
   .pagehead h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.025em;color:#F2F1EF}
   .pagehead p{margin:14px 0 0;font-size:14.5px;line-height:1.85;color:#B7BCC4;max-width:640px;text-wrap:pretty}
@@ -224,6 +230,7 @@
   .act{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;
     padding:11px 0;border-bottom:1px solid var(--rule);font-size:13.5px;line-height:1.6}
   .act .who{flex:0 0 84px;font-weight:500}
+  body.en .act .who{flex:0 0 124px}
   .act .what{flex:0 1 auto;display:flex;flex-direction:row;align-items:baseline;
     gap:10px;flex-wrap:wrap}
   .act .what .org{color:var(--ink-2)}
@@ -259,9 +266,8 @@
     <nav class="menu">
         <a href="index.html#about" class="t" data-ko="연구소 소개" data-en="About">연구소 소개</a>
         <a href="people.html" class="t" data-ko="구성원" data-en="People">구성원</a>
-        <a href="research.html" class="t" data-ko="과제" data-en="Projects">과제</a>
-        <a href="publications.html" class="t" data-ko="연구업적" data-en="Research output">연구업적</a>
-        <a href="service.html" class="t on" data-ko="대외활동" data-en="Service">대외활동</a>
+        <a href="research.html" class="t on" data-ko="연구활동" data-en="Research">연구활동</a>
+        <a href="events.html" class="t" data-ko="학술행사" data-en="Events">학술행사</a>
         <a href="https://hpolitics.org" class="j t" target="_blank" rel="noopener" data-ko="Health Politics ↗" data-en="Health Politics ↗">Health Politics ↗</a>
     </nav>
   </div>
@@ -271,6 +277,14 @@
   <div class="wrap">
     <h1 class="t" data-ko="대외활동" data-en="Service">대외활동</h1>
     <p class="t" data-ko="연구위원의 학술지 편집진·학술단체 임원·정부 및 공공기관 위원회 참여입니다. 재임 중인 직책을 먼저 싣고, 끝난 직책은 「역임」으로 최근 5개 연도까지 보여 줍니다." data-en="Editorial, learned-society and public advisory appointments held by the fellows. Current posts are listed first; completed posts appear under “Past” for the most recent five years.">연구위원의 학술지 편집진·학술단체 임원·정부 및 공공기관 위원회 참여입니다. 재임 중인 직책을 먼저 싣고, 끝난 직책은 「역임」으로 최근 5개 연도까지 보여 줍니다.</p>
+  </div>
+</div>
+
+<div class="subnav">
+  <div class="wrap">
+    <a href="research.html" class="t" data-ko="과제" data-en="Projects">과제</a>
+    <a href="publications.html" class="t" data-ko="연구업적" data-en="Research output">연구업적</a>
+    <a href="service.html" class="t on" data-ko="대외활동" data-en="Service">대외활동</a>
   </div>
 </div>
 
@@ -357,7 +371,7 @@
         </div>
       </div>
       <div class="actgroup">
-        <div class="actheading t" data-ko="학술단체 임원" data-en="Learned society offices">학술단체 임원</div>
+        <div class="actheading t" data-ko="학술단체 임원" data-en="Academic society leadership">학술단체 임원</div>
         <div class="actlist">
           <div class="act">
             <div class="who t" data-ko="정혜주" data-en="Haejoo Chung">정혜주</div>
@@ -535,6 +549,7 @@
     }
     btn.textContent = lang === 'en' ? '국문' : 'ENGLISH';
     document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
+    document.title = lang === 'en' ? "Service · Institute of Health Policy and Management" : "대외활동 · 보건정책관리연구소(준)";
     try { document.dispatchEvent(new CustomEvent('langchange')); } catch (e) {}
     try { localStorage.setItem('ihpm-lang', lang); } catch (e) {}
   }

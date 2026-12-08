@@ -48,6 +48,15 @@
   .menu a:hover{color:#fff;text-decoration:none}
   .menu a.j{color:var(--crimson-l)}
 
+  /* 행사 알림 띠 */
+  .notice{background:var(--sand-2);border-bottom:1px solid var(--rule-warm)}
+  .notice .wrap{display:flex;align-items:baseline;gap:18px;padding:18px 0;flex-wrap:wrap}
+  .notice .flag{font-size:11px;letter-spacing:.14em;color:#fff;background:var(--crimson);
+    padding:4px 9px;flex:0 0 auto;align-self:center}
+  .notice .txt{flex:1 1 320px;font-size:14.5px;line-height:1.65;color:var(--ink);text-wrap:pretty}
+  .notice .when{color:var(--muted);font-size:13px}
+  .notice .go{flex:0 0 auto;font-size:13.5px;color:var(--crimson-d)}
+
   /* hero */
   .hero{position:relative;background:var(--ink);overflow:hidden}
   .hero svg{position:absolute;left:0;top:0;width:100%;height:100%}
@@ -217,9 +226,8 @@
     <nav class="menu">
         <a href="index.html#about" class="t on" data-ko="연구소 소개" data-en="About">연구소 소개</a>
         <a href="people.html" class="t" data-ko="구성원" data-en="People">구성원</a>
-        <a href="research.html" class="t" data-ko="과제" data-en="Projects">과제</a>
-        <a href="publications.html" class="t" data-ko="연구업적" data-en="Research output">연구업적</a>
-        <a href="service.html" class="t" data-ko="대외활동" data-en="Service">대외활동</a>
+        <a href="research.html" class="t" data-ko="연구활동" data-en="Research">연구활동</a>
+        <a href="events.html" class="t" data-ko="학술행사" data-en="Events">학술행사</a>
         <a href="https://hpolitics.org" class="j t" target="_blank" rel="noopener" data-ko="Health Politics ↗" data-en="Health Politics ↗">Health Politics ↗</a>
     </nav>
   </div>
@@ -282,6 +290,17 @@
     <div class="metric"><b>3<i>개</i></b><span class="t" data-ko="설치 예정 연구센터" data-en="Research centres (to be established)">설치 예정 연구센터</span></div>
     <div class="metric"><b>14<i>건</i></b><span class="t" data-ko="연구책임자로 수행한 교외 과제" data-en="Externally funded projects led as PI/PM">연구책임자로 수행한 교외 과제</span></div>
     <div class="metric accent"><b>1<i>종</i></b><span class="t" data-ko="편집사무국 운영 국제학술지" data-en="International journal (editorial office)">편집사무국 운영 국제학술지</span></div>
+  </div>
+</div>
+
+<div class="notice">
+  <div class="wrap">
+    <div class="flag t" data-ko="연속세미나" data-en="SEMINAR SERIES">연속세미나</div>
+    <div class="txt">
+      <div class="t" data-ko="AI 시대 보건정책 및 건강형평성 — 전 5회" data-en="Health policy and health equity in the age of AI — five sessions">AI 시대 보건정책 및 건강형평성 — 전 5회</div>
+      <div class="when t" data-ko="2026.12.9.~2027.1.20. 매주 수요일 17:00~18:10 · 온라인(Zoom)" data-en="9 Dec 2026 – 20 Jan 2027 · Wednesdays 17:00–18:10 (KST) · Online (Zoom)">2026.12.9.~2027.1.20. 매주 수요일 17:00~18:10 · 온라인(Zoom)</div>
+    </div>
+    <a class="go t" href="events.html" data-ko="일정 보기 →" data-en="See the programme →">일정 보기 →</a>
   </div>
 </div>
 
@@ -454,6 +473,7 @@
     }
     btn.textContent = lang === 'en' ? '국문' : 'ENGLISH';
     document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
+    document.title = lang === 'en' ? "Institute of Health Policy and Management · Korea University" : "보건정책관리연구소(준) · 고려대학교";
     try { localStorage.setItem('ihpm-lang', lang); } catch (e) {}
   }
   var saved = 'ko';

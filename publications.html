@@ -193,6 +193,12 @@
   }
 
   .menu a.on{color:#fff}
+  .subnav{background:var(--sand);border-bottom:1px solid var(--rule-warm)}
+  .subnav .wrap{display:flex;gap:28px;flex-wrap:wrap}
+  .subnav a{display:block;padding:15px 0 13px;font-size:14px;color:var(--body);
+    border-bottom:2px solid transparent;margin-bottom:-1px;letter-spacing:-.01em}
+  .subnav a:hover{color:var(--ink);text-decoration:none}
+  .subnav a.on{color:var(--crimson-d);font-weight:500;border-bottom-color:var(--crimson)}
   .pagehead{background:var(--ink);color:#E8E6E3;padding:56px 0 58px}
   .pagehead h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.025em;color:#F2F1EF}
   .pagehead p{margin:14px 0 0;font-size:14.5px;line-height:1.85;color:#B7BCC4;max-width:640px;text-wrap:pretty}
@@ -245,9 +251,8 @@
     <nav class="menu">
         <a href="index.html#about" class="t" data-ko="연구소 소개" data-en="About">연구소 소개</a>
         <a href="people.html" class="t" data-ko="구성원" data-en="People">구성원</a>
-        <a href="research.html" class="t" data-ko="과제" data-en="Projects">과제</a>
-        <a href="publications.html" class="t on" data-ko="연구업적" data-en="Research output">연구업적</a>
-        <a href="service.html" class="t" data-ko="대외활동" data-en="Service">대외활동</a>
+        <a href="research.html" class="t on" data-ko="연구활동" data-en="Research">연구활동</a>
+        <a href="events.html" class="t" data-ko="학술행사" data-en="Events">학술행사</a>
         <a href="https://hpolitics.org" class="j t" target="_blank" rel="noopener" data-ko="Health Politics ↗" data-en="Health Politics ↗">Health Politics ↗</a>
     </nav>
   </div>
@@ -257,6 +262,14 @@
   <div class="wrap">
     <h1 class="t" data-ko="연구업적" data-en="Research output">연구업적</h1>
     <p class="t" data-ko="연구위원의 ORCID 기록에서 자동으로 가져옵니다. 최근 5개 연도의 학술지 논문·저서·특허를 유형별로 정리하며, 목록은 연도별로 나누어 보여 줍니다." data-en="Drawn automatically from the fellows&#39; ORCID records: journal articles, books and patents from the past five years, grouped by type and browsable year by year.">연구위원의 ORCID 기록에서 자동으로 가져옵니다. 최근 5개 연도의 학술지 논문·저서·특허를 유형별로 정리하며, 목록은 연도별로 나누어 보여 줍니다.</p>
+  </div>
+</div>
+
+<div class="subnav">
+  <div class="wrap">
+    <a href="research.html" class="t" data-ko="과제" data-en="Projects">과제</a>
+    <a href="publications.html" class="t on" data-ko="연구업적" data-en="Research output">연구업적</a>
+    <a href="service.html" class="t" data-ko="대외활동" data-en="Service">대외활동</a>
   </div>
 </div>
 
@@ -302,6 +315,7 @@
     }
     btn.textContent = lang === 'en' ? '국문' : 'ENGLISH';
     document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
+    document.title = lang === 'en' ? "Research output · Institute of Health Policy and Management" : "연구업적 · 보건정책관리연구소(준)";
     try { document.dispatchEvent(new CustomEvent('langchange')); } catch (e) {}
     try { localStorage.setItem('ihpm-lang', lang); } catch (e) {}
   }

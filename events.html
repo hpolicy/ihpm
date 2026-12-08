@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학술행사 · 보건정책관리연구소(준)</title>
+<meta name="description" content="고려대학교 보건정책관리연구소(준) — 데이터로 정책과 관리의 근거를 만듭니다">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700&display=swap">
+<style>
+  :root{
+    --ink:#1E2126; --ink-2:#3D434B; --body:#575D66; --muted:#6E747D;
+    --crimson:#C4485C; --crimson-d:#A03348; --crimson-l:#E08494;
+    --paper:#FFFFFF; --sand:#F4F1EC; --sand-2:#F7F5F2;
+    --rule:#E3E5E8; --rule-warm:#E3E0DA; --dark-rule:#31363E; --dark-2:#A2A8B1;
+    --pad:48px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--crimson);text-decoration:none}
+  a:hover{color:var(--crimson-d);text-decoration:underline}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+  .en-only{display:none}
+  body.en .ko-only{display:none}
+  body.en .en-only{display:block}
+
+  /* header */
+  .util{background:var(--ink);color:var(--dark-2);border-bottom:1px solid #2A2E35}
+  .util .wrap{display:flex;justify-content:space-between;align-items:center;height:34px;
+    font-size:11.5px;letter-spacing:.04em}
+  .langbtn{background:none;border:1px solid #4A505A;color:#C6CBD2;font:inherit;font-size:11.5px;
+    padding:3px 10px;cursor:pointer;letter-spacing:.06em}
+  .langbtn:hover{border-color:#7E858F;color:#fff}
+  .nav{background:var(--ink);color:#E8E6E3;position:sticky;top:0;z-index:20}
+  .nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;
+    min-height:64px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .brand b{font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .brand span{font-size:11px;letter-spacing:.1em;color:var(--dark-2)}
+  .menu{display:flex;gap:22px;flex-wrap:wrap;font-size:13.5px}
+  .menu a{color:#C6CBD2}
+  .menu a:hover{color:#fff;text-decoration:none}
+  .menu a.j{color:var(--crimson-l)}
+
+  /* hero */
+  .hero{position:relative;background:var(--ink);overflow:hidden}
+  .hero svg{position:absolute;left:0;top:0;width:100%;height:100%}
+  .hero .wrap{position:relative;padding-top:84px;padding-bottom:88px;max-width:1200px}
+  .eyebrow{font-size:11.5px;letter-spacing:.16em;color:var(--crimson-l);font-weight:500}
+  .hero h1{margin:22px 0 0;font-size:40px;font-weight:700;line-height:1.42;letter-spacing:-.025em;
+    color:#F2F1EF;text-wrap:pretty;max-width:640px}
+  .hero p{margin:22px 0 0;font-size:15px;line-height:1.9;color:#B7BCC4;max-width:520px;text-wrap:pretty}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .btn{padding:12px 24px;font-size:14px;font-weight:500;background:var(--crimson);color:#fff}
+  .btn:hover{background:var(--crimson-d);color:#fff;text-decoration:none}
+  .btn.ghost{background:none;border:1px solid #5A616B;color:#E8E6E3}
+  .btn.ghost:hover{border-color:#9AA1AA;color:#fff}
+
+  /* metrics */
+  .metrics{background:var(--sand);border-bottom:1px solid var(--rule-warm)}
+  .metrics .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .metric{padding:24px 0 24px 28px;border-left:1px solid #E0DCD5;display:flex;flex-direction:column;gap:5px}
+  .metric:first-child{padding-left:0;border-left:0}
+  .metric b{font-size:26px;font-weight:700;letter-spacing:-.02em}
+  .metric b i{font-style:normal;font-size:13.5px;font-weight:400;color:var(--muted)}
+  .metric span{font-size:13px;color:var(--muted)}
+  .metric.accent b{color:var(--crimson)}
+
+  /* sections */
+  section{padding:64px 0;border-bottom:1px solid var(--rule)}
+  section.tint{background:var(--sand);border-bottom-color:var(--rule-warm)}
+  .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
+    flex-wrap:wrap;margin-bottom:30px}
+  .shead h2{margin:0;font-size:23px;font-weight:700;letter-spacing:-.02em}
+  .shead .sub{font-size:13px;color:var(--muted);margin-top:7px}
+  .lead{font-size:16px;line-height:1.95;color:var(--ink-2);max-width:760px;text-wrap:pretty}
+
+  .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:30px}
+  .c7{grid-column:span 7}
+  .c5{grid-column:span 5}
+  .c6{grid-column:span 6}
+
+  ul.plain{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+  ul.plain li{font-size:14px;line-height:1.65;color:var(--body);padding-left:14px;position:relative}
+  ul.plain li::before{content:"·";position:absolute;left:0;color:var(--crimson)}
+
+  /* research cards */
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+  .card{background:var(--sand-2);border-top:3px solid var(--crimson);padding:28px 26px 30px;
+    display:flex;flex-direction:column;gap:14px}
+  .card .kicker{font-size:11.5px;letter-spacing:.1em;color:var(--crimson);font-weight:500}
+  .card h3{margin:0;font-size:18px;font-weight:700;line-height:1.5}
+  .card .foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--rule-warm);
+    display:flex;flex-direction:column;gap:11px}
+  .card .cname{font-size:13.5px;font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{padding:7px 12px;border:1px solid #D8D4CD;background:#fff;font-size:13px;color:var(--ink)}
+  a.chip:hover{border-color:var(--crimson);color:var(--crimson);text-decoration:none}
+  .chip.slot{border-style:dashed;border-color:#C9C6C0;color:var(--muted);background:none}
+
+  /* people */
+  .people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule-warm)}
+  .person{background:var(--paper);padding:20px 22px 22px;display:flex;flex-direction:column;gap:7px}
+  .person .nm{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .person .nm b{font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .person .nm span{font-size:12.5px;color:var(--muted)}
+  .person .field{font-size:13.5px;font-weight:500;color:var(--crimson-d)}
+  .person .detail{font-size:13px;line-height:1.65;color:var(--body)}
+  .person.head{background:var(--sand-2)}
+
+  .hpmark{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.005em}
+
+  /* journal */
+  .jbox{background:#fff;border:1px solid var(--rule-warm);padding:22px 22px 24px;
+    display:flex;flex-direction:column;gap:12px}
+  .jrow{padding:9px 0;border-top:1px solid #EDEBE7;font-size:13.5px;line-height:1.6}
+  .jmeta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .jmeta .lbl{font-size:11px;letter-spacing:.1em;color:var(--muted)}
+
+  /* projects */
+  .projects{display:flex;flex-direction:column}
+  .proj{padding:16px 0;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+  .proj .ptitle{font-size:14.5px;font-weight:500;line-height:1.6;text-wrap:pretty}
+  .proj .pmeta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .proj .pmeta span+span{padding-left:14px;border-left:1px solid var(--rule)}
+
+  details.more{border-top:1px solid var(--rule)}
+  details.more>summary{list-style:none;cursor:pointer;padding:14px 0;font-size:13.5px;
+    font-weight:500;color:var(--crimson-d)}
+  details.more>summary::-webkit-details-marker{display:none}
+  details.more>summary::after{content:" ▾"}
+  details.more[open]>summary::after{content:" ▴"}
+  details.more>summary:hover{color:var(--crimson)}
+  details.more .proj:first-child{border-top:1px solid var(--rule)}
+
+  /* activity */
+  .actgroup+.actgroup{margin-top:34px}
+  .actheading{font-size:15px;font-weight:700;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+  .actlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+  .act{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule);
+    font-size:13.5px;line-height:1.6}
+  .act .who{flex:0 0 52px;font-weight:500}
+  .act .what{flex:1 1 auto;display:flex;flex-direction:column;gap:2px}
+  .act .what .org{color:var(--ink-2)}
+  .act .what .role{color:var(--crimson-d);font-size:13px}
+  .act .per{flex:0 0 auto;color:var(--muted);font-size:12.5px;white-space:nowrap}
+
+  /* news */
+  .newsrow{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule);
+    font-size:14px;flex-wrap:wrap}
+  .tag{font-size:11.5px;padding:3px 8px;background:#EAEEF1;color:#4C5661}
+  .tag.n{background:#F5E7EA;color:var(--crimson-d)}
+  .newsrow .date{margin-left:auto;color:var(--muted);font-size:13px}
+  .event{background:var(--sand);border-left:3px solid var(--crimson);padding:24px 22px;
+    display:flex;flex-direction:column;gap:14px}
+
+  /* contact + footer */
+  .kv{display:flex;gap:16px;padding:13px 0;border-top:1px solid var(--rule);font-size:14px;line-height:1.7}
+  .kv b{flex:0 0 96px;font-weight:500;color:var(--muted)}
+  footer{background:var(--ink);color:var(--dark-2);font-size:13px;line-height:1.8}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    padding-top:32px;padding-bottom:38px}
+  footer b{display:block;color:#E8E6E3;font-weight:500;padding-bottom:6px}
+  footer .links{display:flex;gap:24px;flex-wrap:wrap}
+  footer a{color:var(--dark-2)}
+  footer a:hover{color:#fff}
+  .note{font-size:12.5px;color:var(--muted);margin-top:16px}
+
+  @media (max-width:900px){
+    :root{--pad:28px}
+    .metrics .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .metric{padding-left:20px}
+    .metric:nth-child(3){padding-left:0;border-left:0}
+    .cards{grid-template-columns:1fr}
+    .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .actlist{grid-template-columns:1fr}
+    .c7,.c5,.c6{grid-column:span 12}
+    .hero h1{font-size:30px}
+    .nav .wrap{min-height:0}
+    .menu{gap:14px;font-size:13px}
+  }
+  @media (max-width:560px){
+    .metrics .wrap{grid-template-columns:1fr}
+    .metric{padding-left:0;border-left:0;border-top:1px solid #E0DCD5}
+    .metric:first-child{border-top:0}
+    .people{grid-template-columns:1fr}
+  }
+
+  .menu a.on{color:#fff}
+  .subnav{background:var(--sand);border-bottom:1px solid var(--rule-warm)}
+  .subnav .wrap{display:flex;gap:28px;flex-wrap:wrap}
+  .subnav a{display:block;padding:15px 0 13px;font-size:14px;color:var(--body);
+    border-bottom:2px solid transparent;margin-bottom:-1px;letter-spacing:-.01em}
+  .subnav a:hover{color:var(--ink);text-decoration:none}
+  .subnav a.on{color:var(--crimson-d);font-weight:500;border-bottom-color:var(--crimson)}
+  .pagehead{background:var(--ink);color:#E8E6E3;padding:56px 0 58px}
+  .pagehead h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.025em;color:#F2F1EF}
+  .pagehead p{margin:14px 0 0;font-size:14.5px;line-height:1.85;color:#B7BCC4;max-width:640px;text-wrap:pretty}
+
+  #publist{border-top:2px solid var(--ink)}
+  .pub{padding:13px 0;border-bottom:1px solid var(--rule);font-size:13.5px;line-height:1.6}
+  .pub .pt{color:var(--ink)}
+  .pub .pj{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+  .pub .pw{color:var(--crimson-d)}
+  .orcidlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule-warm)}
+  .orcid{background:var(--paper);padding:15px 18px;display:flex;justify-content:space-between;
+    align-items:baseline;gap:12px;color:var(--ink);font-size:14px;font-weight:500}
+  .orcid:hover{text-decoration:none;color:var(--crimson-d)}
+  .orcid .oid{font-size:11.5px;color:var(--muted);font-weight:400;white-space:nowrap}
+  @media (max-width:900px){ .orcidlist{grid-template-columns:1fr} }
+
+  .actgroup+.actgroup{margin-top:40px}
+  .actheading{font-size:15px;font-weight:700;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+  /* 한 단으로 두고, 기관명과 직책을 한 줄에 나란히 놓는다.
+     폭을 묶어 직책과 기간 사이가 지나치게 벌어지지 않게 한다 */
+  .actgroup{max-width:880px}
+  .actsub{margin:26px 0 0;padding-bottom:8px;font-size:11.5px;letter-spacing:.14em;
+    font-weight:500;border-bottom:1px solid var(--rule)}
+  .actsub.now{color:var(--crimson)}
+  .actsub.past{color:var(--muted)}
+  .actlist>.actsub:first-child{margin-top:14px}
+  .actsub span{letter-spacing:0;font-weight:400;margin-left:8px;color:var(--muted)}
+  .actlist{display:grid;grid-template-columns:1fr}
+  .act{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;
+    padding:11px 0;border-bottom:1px solid var(--rule);font-size:13.5px;line-height:1.6}
+  .act .who{flex:0 0 84px;font-weight:500}
+  body.en .act .who{flex:0 0 124px}
+  .act .what{flex:0 1 auto;display:flex;flex-direction:row;align-items:baseline;
+    gap:10px;flex-wrap:wrap}
+  .act .what .org{color:var(--ink-2)}
+  .act .what .role{color:var(--crimson-d);font-size:13px;white-space:nowrap}
+  .act .what .role::before{content:"·";margin-right:10px;color:#C9C6C0}
+  /* 기간도 오른쪽 끝으로 보내지 않고 직책 뒤에 이어 붙인다 */
+  .act .per{flex:0 0 auto;color:var(--muted);font-size:12.5px;white-space:nowrap}
+  .act .per::before{content:"·";margin-right:10px;color:#C9C6C0}
+  @media (max-width:560px){
+    /* 좁은 화면에서는 직책을 아랫줄로 내린다 — 가운뎃점이 줄 앞에 홀로 남지 않도록 */
+    .act .who{flex:0 0 100%}
+    .act .what{flex-direction:column;gap:2px}
+    .act .what .role::before{content:none}
+    .act .per::before{content:none}
+    .act .per{margin-left:0;padding-left:0}
+  }
+
+  /* events */
+  #series .eyebrow{color:var(--crimson-d)}
+  .srbody{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:0 44px;align-items:start}
+  .srhead{display:block}
+  .srhead .meta{display:flex;flex-direction:column;gap:9px;font-size:13.5px;line-height:1.7}
+  .srhead .meta .row{display:flex;gap:12px}
+  .srhead .meta .row b{flex:0 0 58px;font-weight:500;color:var(--ink)}
+  .srhead .meta .row span{color:var(--body)}
+  .poster{display:block;border:1px solid var(--rule-warm)}
+  .poster img{display:block;width:100%;height:auto}
+  .evgroup{margin-top:44px}
+  .evheading{font-size:15px;font-weight:700;padding-bottom:12px;border-bottom:2px solid var(--ink);
+    display:flex;align-items:baseline;gap:10px}
+  .evheading span{font-weight:400;font-size:13px;color:var(--muted)}
+  .evheading.past{border-bottom-color:#C9C6C0;color:var(--muted)}
+  .ev{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 28px;
+    padding:20px 0;border-bottom:1px solid var(--rule)}
+  .ev.done{opacity:.62}
+  .ev .when b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+  .ev .when .no{font-size:11px;letter-spacing:.14em;color:var(--crimson);font-weight:500}
+  .ev.done .when .no{color:var(--muted)}
+  .ev .when .dow{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .ev .talks{display:flex;flex-direction:column;gap:14px}
+  .talk .ti{font-size:14.5px;line-height:1.62;font-weight:500;color:var(--ink);text-wrap:pretty}
+  .talk .by{margin-top:4px;font-size:13px;color:var(--body);display:flex;flex-wrap:wrap;gap:0 10px}
+  .talk .by .aff{color:var(--muted)}
+  .talk .by .chair{color:var(--muted)}
+  .talk .by .chair::before{content:"·";margin-right:10px;color:#C9C6C0}
+  .talk+.talk{padding-top:14px;border-top:1px dotted var(--rule)}
+  .srside{position:sticky;top:88px}
+  @media (max-width:860px){
+    .srbody{grid-template-columns:1fr;gap:28px}
+    .srside{position:static;order:-1;max-width:340px}
+  }
+  @media (max-width:560px){
+    .ev{grid-template-columns:1fr;gap:10px}
+    .ev .when{display:flex;align-items:baseline;gap:10px}
+    .ev .when b{font-size:19px}
+    .ev .when .dow{margin-top:0}
+  }
+</style>
+</head>
+<body>
+<div class="util">
+  <div class="wrap">
+    <div class="t" data-ko="KOREA UNIVERSITY · COLLEGE OF HEALTH SCIENCE" data-en="KOREA UNIVERSITY · COLLEGE OF HEALTH SCIENCE">KOREA UNIVERSITY · COLLEGE OF HEALTH SCIENCE</div>
+    <button class="langbtn" id="lang" type="button">ENGLISH</button>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="wrap">
+    <div class="brand">
+      <a href="index.html" style="color:inherit;text-decoration:none"><b class="t" data-ko="보건정책관리연구소(준)" data-en="Institute of Health Policy and Management">보건정책관리연구소(준)</b></a>
+      <span class="t" data-ko="INSTITUTE OF HEALTH POLICY AND MANAGEMENT" data-en="PREPARATORY INSTITUTE · KOREA UNIVERSITY">INSTITUTE OF HEALTH POLICY AND MANAGEMENT</span>
+    </div>
+    <nav class="menu">
+        <a href="index.html#about" class="t" data-ko="연구소 소개" data-en="About">연구소 소개</a>
+        <a href="people.html" class="t" data-ko="구성원" data-en="People">구성원</a>
+        <a href="research.html" class="t" data-ko="연구활동" data-en="Research">연구활동</a>
+        <a href="events.html" class="t on" data-ko="학술행사" data-en="Events">학술행사</a>
+        <a href="https://hpolitics.org" class="j t" target="_blank" rel="noopener" data-ko="Health Politics ↗" data-en="Health Politics ↗">Health Politics ↗</a>
+    </nav>
+  </div>
+</div>
+
+<div class="pagehead">
+  <div class="wrap">
+    <h1 class="t" data-ko="학술행사" data-en="Events">학술행사</h1>
+    <p class="t" data-ko="연구소가 주최·주관하는 세미나, 학술대회, 워크숍입니다. 예정된 행사를 먼저 싣고, 날짜가 지난 행사는 아래 기록으로 남깁니다." data-en="Seminars, conferences and workshops hosted by the Institute. Upcoming events appear first; past events are kept below as a record.">연구소가 주최·주관하는 세미나, 학술대회, 워크숍입니다. 예정된 행사를 먼저 싣고, 날짜가 지난 행사는 아래 기록으로 남깁니다.</p>
+  </div>
+</div>
+
+<section id="series">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <div class="eyebrow t" data-ko="연속세미나 · 2026 겨울" data-en="SEMINAR SERIES · WINTER 2026">연속세미나 · 2026 겨울</div>
+        <h2 class="t" data-ko="AI 시대 보건정책 및 건강형평성" data-en="Health policy and health equity in the age of AI">AI 시대 보건정책 및 건강형평성</h2>
+      </div>
+    </div>
+
+    <div class="srbody">
+      <div class="srmain">
+        <div class="srhead">
+          <div class="meta">
+        <div class="row"><b class="t" data-ko="기간" data-en="Dates">기간</b><span class="t" data-ko="2026년 12월 9일 ~ 2027년 1월 20일 · 전 5회" data-en="9 December 2026 – 20 January 2027 · five sessions">2026년 12월 9일 ~ 2027년 1월 20일 · 전 5회</span></div>
+        <div class="row"><b class="t" data-ko="시간" data-en="Time">시간</b><span class="t" data-ko="매주 수요일 17:00~18:10" data-en="Wednesdays, 17:00–18:10 (KST)">매주 수요일 17:00~18:10</span></div>
+        <div class="row"><b class="t" data-ko="장소" data-en="Venue">장소</b><span class="t" data-ko="온라인(Zoom)" data-en="Online (Zoom)">온라인(Zoom)</span></div>
+        <div class="row"><b class="t" data-ko="주최" data-en="Host">주최</b><span class="t" data-ko="고려대학교 보건정책관리연구소(준)" data-en="Institute of Health Policy and Management, Korea University">고려대학교 보건정책관리연구소(준)</span></div>
+        <div class="row"><b class="t" data-ko="등록" data-en="Register">등록</b><span class="t" data-ko="사전등록 — 링크 준비 중" data-en="Advance registration — link to follow">사전등록 — 링크 준비 중</span></div>
+          </div>
+        </div>
+
+        <div class="evgroup" id="g-upcoming"></div>
+        <div class="evgroup" id="g-past"></div>
+      </div>
+      <aside class="srside">
+        <figure class="poster" style="margin:0">
+          <img src="events/ai-seminar-2026.jpg" alt="AI 시대 보건정책 및 건강형평성 연속세미나 포스터" onerror="this.parentNode.style.display='none'">
+        </figure>
+      </aside>
+    </div>
+
+    <div class="evsource" hidden>
+    <div class="ev" data-date="2026-12-09">
+      <div class="when">
+        <div class="no t" data-ko="SESSION 01" data-en="SESSION 01">SESSION 01</div>
+        <b class="t" data-ko="12.9" data-en="9 Dec">12.9</b>
+        <div class="dow t" data-ko="2026 · 수요일" data-en="2026 · Wed">2026 · 수요일</div>
+      </div>
+      <div class="talks">
+        <div class="talk">
+          <div class="ti t" data-ko="Identifying and Reducing Administrative Burden Using Design and Data: Why Users Must Be the Final Test of Digital Public Services in the Age of AI" data-en="Identifying and Reducing Administrative Burden Using Design and Data: Why Users Must Be the Final Test of Digital Public Services in the Age of AI">Identifying and Reducing Administrative Burden Using Design and Data: Why Users Must Be the Final Test of Digital Public Services in the Age of AI</div>
+          <div class="by"><span class="t" data-ko="김재연 교수" data-en="Jaeyeon Kim">김재연 교수</span><span class="aff t" data-ko="University of North Carolina at Chapel Hill" data-en="University of North Carolina at Chapel Hill">University of North Carolina at Chapel Hill</span><span class="chair t" data-ko="사회 박성철 교수" data-en="Chair Sungchul Park">사회 박성철 교수</span></div>
+        </div>
+        <div class="talk">
+          <div class="ti t" data-ko="기후변화와 도시 건강: 역학 연구와 기후위기 대응 디지털 헬스케어" data-en="Climate change and urban health: epidemiological research and digital health responses to the climate crisis">기후변화와 도시 건강: 역학 연구와 기후위기 대응 디지털 헬스케어</div>
+          <div class="by"><span class="t" data-ko="이환희 교수" data-en="Whanhee Lee">이환희 교수</span><span class="aff t" data-ko="고려대학교" data-en="Korea University">고려대학교</span><span class="chair t" data-ko="사회 최홍조 교수" data-en="Chair Hongjo Choi">사회 최홍조 교수</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ev" data-date="2026-12-30">
+      <div class="when">
+        <div class="no t" data-ko="SESSION 02" data-en="SESSION 02">SESSION 02</div>
+        <b class="t" data-ko="12.30" data-en="30 Dec">12.30</b>
+        <div class="dow t" data-ko="2026 · 수요일" data-en="2026 · Wed">2026 · 수요일</div>
+      </div>
+      <div class="talks">
+        <div class="talk">
+          <div class="ti t" data-ko="의료현장에서 바라본 디지털과 AI 혁신" data-en="Digital and AI innovation seen from the clinical front line">의료현장에서 바라본 디지털과 AI 혁신</div>
+          <div class="by"><span class="t" data-ko="차원철 교수" data-en="Won Chul Cha">차원철 교수</span><span class="aff t" data-ko="삼성서울병원" data-en="Samsung Medical Center">삼성서울병원</span><span class="chair t" data-ko="사회 박성철 교수" data-en="Chair Sungchul Park">사회 박성철 교수</span></div>
+        </div>
+        <div class="talk">
+          <div class="ti t" data-ko="AI Applications for Smart Urban Management and Public Health" data-en="AI Applications for Smart Urban Management and Public Health">AI Applications for Smart Urban Management and Public Health</div>
+          <div class="by"><span class="t" data-ko="김정환 교수" data-en="Junghwan Kim">김정환 교수</span><span class="aff t" data-ko="Virginia Tech" data-en="Virginia Tech">Virginia Tech</span><span class="chair t" data-ko="사회 김록리 교수" data-en="Chair Rockli Kim">사회 김록리 교수</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ev" data-date="2027-01-06">
+      <div class="when">
+        <div class="no t" data-ko="SESSION 03" data-en="SESSION 03">SESSION 03</div>
+        <b class="t" data-ko="1.6" data-en="6 Jan">1.6</b>
+        <div class="dow t" data-ko="2027 · 수요일" data-en="2027 · Wed">2027 · 수요일</div>
+      </div>
+      <div class="talks">
+        <div class="talk">
+          <div class="ti t" data-ko="AI Native HIS Concept Design – A Collaborative Venue for Development" data-en="AI Native HIS Concept Design – A Collaborative Venue for Development">AI Native HIS Concept Design – A Collaborative Venue for Development</div>
+          <div class="by"><span class="t" data-ko="박정환 과장" data-en="Jeonghwan Park">박정환 과장</span><span class="aff t" data-ko="보건복지부" data-en="Ministry of Health and Welfare">보건복지부</span><span class="chair t" data-ko="사회 박성철 교수" data-en="Chair Sungchul Park">사회 박성철 교수</span></div>
+        </div>
+        <div class="talk">
+          <div class="ti t" data-ko="AI와 ‘사회성’의 측정: 자폐 진단·치료와 정상성의 구성" data-en="Measuring “sociality” with AI: autism diagnosis, treatment and the making of normality">AI와 ‘사회성’의 측정: 자폐 진단·치료와 정상성의 구성</div>
+          <div class="by"><span class="t" data-ko="장하원 교수" data-en="Hawon Jang">장하원 교수</span><span class="aff t" data-ko="부산대학교" data-en="Pusan National University">부산대학교</span><span class="chair t" data-ko="사회 정혜주 교수" data-en="Chair Haejoo Chung">사회 정혜주 교수</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ev" data-date="2027-01-13">
+      <div class="when">
+        <div class="no t" data-ko="SESSION 04" data-en="SESSION 04">SESSION 04</div>
+        <b class="t" data-ko="1.13" data-en="13 Jan">1.13</b>
+        <div class="dow t" data-ko="2027 · 수요일" data-en="2027 · Wed">2027 · 수요일</div>
+      </div>
+      <div class="talks">
+        <div class="talk">
+          <div class="ti t" data-ko="AI 윤리, 기술의 공공성, 대안의 경로들" data-en="AI ethics, the public character of technology, and alternative pathways">AI 윤리, 기술의 공공성, 대안의 경로들</div>
+          <div class="by"><span class="t" data-ko="고아침 활동가" data-en="Achim Koh">고아침 활동가</span><span class="aff t" data-ko="AI 윤리레터" data-en="AI Ethics Letter">AI 윤리레터</span><span class="chair t" data-ko="사회 최홍조 교수" data-en="Chair Hongjo Choi">사회 최홍조 교수</span></div>
+        </div>
+        <div class="talk">
+          <div class="ti t" data-ko="AI 윤리와 민족지의 역할" data-en="AI ethics and the role of ethnography">AI 윤리와 민족지의 역할</div>
+          <div class="by"><span class="t" data-ko="임소연 교수" data-en="Soyeon Leem">임소연 교수</span><span class="aff t" data-ko="동아대학교" data-en="Dong-A University">동아대학교</span><span class="chair t" data-ko="사회 정혜주 교수" data-en="Chair Haejoo Chung">사회 정혜주 교수</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ev" data-date="2027-01-20">
+      <div class="when">
+        <div class="no t" data-ko="SESSION 05" data-en="SESSION 05">SESSION 05</div>
+        <b class="t" data-ko="1.20" data-en="20 Jan">1.20</b>
+        <div class="dow t" data-ko="2027 · 수요일" data-en="2027 · Wed">2027 · 수요일</div>
+      </div>
+      <div class="talks">
+        <div class="talk">
+          <div class="ti t" data-ko="Digital biomarkers and public health" data-en="Digital biomarkers and public health">Digital biomarkers and public health</div>
+          <div class="by"><span class="t" data-ko="심진주 박사" data-en="Jinju Sim">심진주 박사</span><span class="aff t" data-ko="Harvard T.H. Chan School of Public Health" data-en="Harvard T.H. Chan School of Public Health">Harvard T.H. Chan School of Public Health</span><span class="chair t" data-ko="사회 오하나 교수" data-en="Chair Hana Oh">사회 오하나 교수</span></div>
+        </div>
+        <div class="talk">
+          <div class="ti t" data-ko="Beyond Individual Behavior: Social and Gender Dynamics in Maternal Health Equity" data-en="Beyond Individual Behavior: Social and Gender Dynamics in Maternal Health Equity">Beyond Individual Behavior: Social and Gender Dynamics in Maternal Health Equity</div>
+          <div class="by"><span class="t" data-ko="강비아 박사" data-en="Bia Kang">강비아 박사</span><span class="aff t" data-ko="Johns Hopkins Bloomberg School of Public Health" data-en="Johns Hopkins Bloomberg School of Public Health">Johns Hopkins Bloomberg School of Public Health</span><span class="chair t" data-ko="사회 정혜주 교수" data-en="Chair Haejoo Chung">사회 정혜주 교수</span></div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b class="t" data-ko="고려대학교 보건정책관리연구소(준)" data-en="Institute of Health Policy and Management, Korea University">고려대학교 보건정책관리연구소(준)</b>
+      <div class="t" data-ko="02841 서울특별시 성북구 안암로 145 하나과학관 B동 364호" data-en="Hana Science Hall B, Room 364, 145 Anam-ro, Seongbuk-gu, Seoul 02841, Korea">02841 서울특별시 성북구 안암로 145 하나과학관 B동 364호</div>
+    </div>
+    <div class="links">
+      <a href="https://hpolitics.org" target="_blank" rel="noopener">Health Politics</a>
+      <a href="https://hpm.korea.ac.kr" target="_blank" rel="noopener"><span class="t" data-ko="보건정책관리학부" data-en="School of Health Policy and Management">보건정책관리학부</span></a>
+      <a href="https://health.korea.ac.kr" target="_blank" rel="noopener"><span class="t" data-ko="보건과학대학" data-en="College of Health Science">보건과학대학</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('lang');
+  var nodes = document.querySelectorAll('.t');
+  function apply(lang){
+    document.body.classList.toggle('en', lang === 'en');
+    for (var i = 0; i < nodes.length; i++){
+      var v = nodes[i].getAttribute(lang === 'en' ? 'data-en' : 'data-ko');
+      if (v !== null) nodes[i].innerHTML = v;
+    }
+    btn.textContent = lang === 'en' ? '국문' : 'ENGLISH';
+    document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
+    document.title = lang === 'en' ? "Events · Institute of Health Policy and Management" : "학술행사 · 보건정책관리연구소(준)";
+    try { document.dispatchEvent(new CustomEvent('langchange')); } catch (e) {}
+    try { localStorage.setItem('ihpm-lang', lang); } catch (e) {}
+  }
+  var saved = 'ko';
+  try { saved = localStorage.getItem('ihpm-lang') || 'ko'; } catch (e) {}
+  apply(saved === 'en' ? 'en' : 'ko');
+  window.applyLang = apply;
+  btn.addEventListener('click', function(){
+    apply(document.body.classList.contains('en') ? 'ko' : 'en');
+  });
+})();
+</script>
+
+<script>
+/* 학술행사 — 날짜를 읽어 예정/지난 행사로 자동 분류한다 */
+(function(){
+  var src = document.querySelector('.evsource');
+  if(!src) return;
+  var rows = Array.prototype.slice.call(src.querySelectorAll('.ev'));
+  var today = new Date(); today.setHours(0,0,0,0);
+  var up=[], past=[];
+  rows.forEach(function(r){
+    var p = (r.getAttribute('data-date')||'').split('-');
+    var d = new Date(+p[0], (+p[1])-1, +p[2]);
+    if(d >= today){ r.classList.remove('done'); up.push(r); }
+    else { r.classList.add('done'); past.push(r); }
+  });
+  up.sort(function(a,b){ return a.getAttribute('data-date') < b.getAttribute('data-date') ? -1 : 1; });
+  past.sort(function(a,b){ return a.getAttribute('data-date') > b.getAttribute('data-date') ? -1 : 1; });
+
+  var gu=document.getElementById('g-upcoming'), gp=document.getElementById('g-past');
+  function en(){ return document.body.classList.contains('en'); }
+  function head(cls, label, n){
+    var d=document.createElement('div');
+    d.className='evheading '+cls;
+    d.appendChild(document.createTextNode(label));
+    var c=document.createElement('span');
+    c.textContent = en() ? (n + (n===1 ? ' session' : ' sessions')) : (n+'회');
+    d.appendChild(c);
+    return d;
+  }
+  function draw(){
+    var e=en();
+    gu.innerHTML=''; gp.innerHTML='';
+    if(up.length){
+      gu.appendChild(head('', e?'UPCOMING':'예정된 행사', up.length));
+      up.forEach(function(r){ gu.appendChild(r); });
+    }
+    if(past.length){
+      gp.appendChild(head('past', e?'PAST':'지난 행사', past.length));
+      past.forEach(function(r){ gp.appendChild(r); });
+    }
+  }
+  draw();
+  document.addEventListener('langchange', draw);
+})();
+</script>
+</body>
+</html>

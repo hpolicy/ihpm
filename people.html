@@ -218,9 +218,8 @@
     <nav class="menu">
         <a href="index.html#about" class="t" data-ko="연구소 소개" data-en="About">연구소 소개</a>
         <a href="people.html" class="t on" data-ko="구성원" data-en="People">구성원</a>
-        <a href="research.html" class="t" data-ko="과제" data-en="Projects">과제</a>
-        <a href="publications.html" class="t" data-ko="연구업적" data-en="Research output">연구업적</a>
-        <a href="service.html" class="t" data-ko="대외활동" data-en="Service">대외활동</a>
+        <a href="research.html" class="t" data-ko="연구활동" data-en="Research">연구활동</a>
+        <a href="events.html" class="t" data-ko="학술행사" data-en="Events">학술행사</a>
         <a href="https://hpolitics.org" class="j t" target="_blank" rel="noopener" data-ko="Health Politics ↗" data-en="Health Politics ↗">Health Politics ↗</a>
     </nav>
   </div>
@@ -331,6 +330,7 @@
     }
     btn.textContent = lang === 'en' ? '국문' : 'ENGLISH';
     document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
+    document.title = lang === 'en' ? "People · Institute of Health Policy and Management" : "구성원 · 보건정책관리연구소(준)";
     try { localStorage.setItem('ihpm-lang', lang); } catch (e) {}
   }
   var saved = 'ko';
